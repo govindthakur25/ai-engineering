@@ -1,0 +1,9 @@
+{
+    "code-runner.executorMap": {
+        "python": "python3 -u",
+        "javascript": "node"
+    },
+    "python-envs.defaultEnvManager": "ms-python.python:pipenv",
+    "emojisense.unicodeCompletionsEnabled": false,
+    "python.terminal.useEnvFile": true
+}
