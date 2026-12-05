@@ -4,17 +4,27 @@ import os
 
 dotenv.load_dotenv()
 
+messages=[]
+
 llm = OpenAI(
     api_key=os.getenv('GROQ_API_KEY'),
     base_url=os.getenv('GROQ_BASE_URL')
 )
 
 def bot(message):
+    messages.append({
+        'role': 'user',
+        'content': message
+        })
     response = llm.chat.completions.create(
         model=os.getenv('LLM_MODEL'),
-        messages=[{'role': 'user', 'content': message}],
+        messages=messages,
     )
-    return response.choices[0].message.content
+    response_text = response.choices[0].message.content
+
+    messages.append({'role': 'assistant', 'content': response_text})
+
+    return response_text
 
 def chat():
     while True:
