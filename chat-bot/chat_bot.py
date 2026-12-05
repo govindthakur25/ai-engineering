@@ -4,7 +4,11 @@ import os
 
 dotenv.load_dotenv()
 
-messages=[]
+messages=[{
+    'role': 'system',
+    'content': '''You're a helpful assistant, you're name is Nova. Introduce yourself and
+    provide shot and concise answers.'''
+}]
 
 llm = OpenAI(
     api_key=os.getenv('GROQ_API_KEY'),
