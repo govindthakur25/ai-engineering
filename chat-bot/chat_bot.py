@@ -9,7 +9,7 @@ class ChatBot:
     def __init__(self):
         self.messages = [{
             'role': 'system',
-            'content': '''You're a helpful assistant, you're name is Nova. Introduce yourself and
+            'content': '''You're a helpful assistant, your name is Nova. Introduce yourself and
             provide shot and concise answers.'''
         }]
 
@@ -20,18 +20,27 @@ class ChatBot:
 
         self.total_tokens = 0
 
-    def bot(self, message):
+    def send_user_message(self, message):
         self.messages.append({
             'role': 'user',
             'content': message
         })
+
+    def send_assistant_message(self, message):
+        self.messages.append({
+            'role': 'assistant',
+            'content': message
+        })
+
+    def bot(self, message):
+        self.send_user_message(message=message)
         response = self.llm.chat.completions.create(
             model=os.getenv('LLM_MODEL'),
             messages=self.messages,
         )
         response_text = response.choices[0].message.content
 
-        self.messages.append({'role': 'assistant', 'content': response_text})
+        self.send_assistant_message(response_text)
 
         self.total_tokens += response.usage.total_tokens
 
